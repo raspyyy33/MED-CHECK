@@ -73,7 +73,7 @@ function extractPairEvidence(label, otherDrug) {
 }
 
 // TEST: Check Warfarin and Ibuprofen
-async function test() {
+async function StartChecking() {
   const drug1 = "warfarin";
   const drug2 = "ibuprofen";
 
