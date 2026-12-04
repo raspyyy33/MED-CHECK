@@ -1,6 +1,6 @@
 /* Home Page layout */
 
-.home-page{
+.home-page, .search-page, .results-page {
     margin: 0;
     min-height: 100vh;
     display: flex;
@@ -37,6 +37,11 @@
     transform: rotate(-32deg);
 }
 
+.home-page .home-container form{
+    width: 100%;
+    max-width: 350px;
+}
+
 
 .home-page  .home-container h1 {
     margin: 0;
@@ -70,7 +75,7 @@
 }
 
 /* Warning at the bottom of Home */
-.home-page .disclaimer {
+.home-page .disclaimer, .search-page .disclaimer, .results-page .disclaimer {
     box-sizing:border-box;
     width: calc(100% - 32px);
     max-width: 720px;
@@ -83,13 +88,188 @@
     text-align: center;
 }
 
-.home-page .disclaimer h2 {
+.home-page .disclaimer h2, .search-page .disclaimer h2, .results-page .disclaimer h2 {
     margin: 0 0 6px;
     font-size: 1rem;
     text-transform: uppercase;
 }
 
-.home-page .disclaimer p {
+.home-page .disclaimer p, .search-page .disclaimer p, .results-page .disclaimer p {
     margin: 0;
     line-height: 1.5;
+}
+
+/* Search Page Card */
+
+.search-container {
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    max-width: 720px;
+    margin: 36px auto 24px;
+    padding: 60px 48px;
+    background-color: #f0faf6;
+    border: 2px solid #188477;
+    border-radius: 16px;
+}
+
+.search-container .input-group {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.search-container label {
+    font-weight: bold;
+    color: #123e39;
+}
+
+.search-container input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 16px 14px;
+    border: 1px solid #188477;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.search-container .button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.search-container button {
+    padding: 12px 20px;
+    border: 1px solid #00665c;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#check-interaction-btn {
+    flex: 1;
+    background-color: #00665c;
+    color: white;
+}
+
+#clear-search-btn {
+    background-color: white;
+    color: #00665c;
+}
+
+.search-page header, .results-page header {
+    width: calc(100% - 40px);
+    max-width: 720px;
+    margin: 24px auto 0;
+}
+
+.search-page header h2, .results-page header h2 {
+    margin: 56px auto 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    transform: translateY(-16px);
+    text-align: center;
+    position: relative;
+}
+
+.search-page header h2::before, .results-page header h2::before {
+    content: "";
+    position: absolute;
+    top: -26px;
+    left: 50%;
+    width: 40px;
+    height: 18px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #00665c 50%, #77d9bd 50%);
+    transform: translateX(-50%) rotate(-32deg);
+}
+
+.search-page .disclaimer, .results-page .disclaimer {
+    margin-top: auto;
+}
+
+.search-page header a, .results-page header a {
+    color: #00665c;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+/* Results Page */
+
+.results-page .results-title {
+    margin: 0 0 22px;
+    text-transform: uppercase;
+    font-weight: 700;
+    text-align: center;
+    font-size: 1.75rem;
+}
+
+.results-page .results-container {
+    width: calc(100% - 32px);
+    max-width: 720px;
+    margin: 12px auto 24px;
+}
+
+.results-page .searched-drug-header {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.results-page .drug-card{
+    padding: 16px;
+    box-sizing: border-box;
+    min-height: 100px;
+    border: 1px solid #188477;
+    border-radius: 12px;
+    background-color: #f0faf6;
+    overflow-wrap: anywhere;
+}
+
+.results-page .drug-card h2 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+}
+
+.results-page .drug-card p {
+    margin: 0;
+    font-weight: 600;
+}
+
+.results-page .interaction-box {
+    box-sizing: border-box;
+    padding: 32px 28px;
+    min-height: 110px;
+    border: 1px solid #188477;
+    border-radius: 16px;
+    background-color: #f0faf6;
+    color: #123e39;
+}
+
+.results-page .interaction-box h3 {
+    margin: 0 0 12px;
+}
+
+.results-page .button-group {
+    margin-top: 16px;
+    text-align: center;
+}
+
+.results-page #new-search-btn {
+    padding: 12px 24px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: #00665c;
+    color: white;
+    font: 600 1rem Arial, sans-serif;
+    cursor: pointer;
+}
+
+.results-page #new-search-btn:hover {
+    background-color: #004f48;
 }
