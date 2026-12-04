@@ -6,16 +6,23 @@
     <title> MedCheck - Interaction Results</title>
     <link rel ="stylesheet" href="med_check.css">
   </head>
-  <body>
+  <body class="results-page">
     <header>
       <a href="index.html" class= "home-link"> Back to Home </a>
-      <h2> MED CHECK Results </h2>
+      <h2> MED CHECK </h2>
     </header>
 
     <main class="container results-container">
+      <h1 class="results-title">Results</h1>
       <!-- Displays the names of both selected drugs -->
       <div class= "searched-drug-header">
-        <p> Checking interaction between: <strong id="drug1-name"> Drug 1<strong> and <strong id= "drug2-name"> Drug 2 </strong></p>
+          <div class="drug-card">
+            <p id="drug1-name">Drug 1</p>
+          </div>
+          
+          <div class="drug-card">
+            <p id="drug2-name">Drug 2</p>
+          </div>
       </div>
 
       <!-- Main interaction car -->
@@ -35,6 +42,7 @@
     </main>
 
     <footer class="disclaimer">
+      <h2>Warning</h2>
       <p> The student- developed tool is for informational purposes only and does not replace professional medical advice; always consult a qualified doctor or pharmacist before
       making medication-related decisions.</p>
     </footer>
