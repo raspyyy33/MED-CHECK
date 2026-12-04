@@ -1,0 +1,95 @@
+/* Home Page layout */
+
+.home-page{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ccebe3, #f4fbf8);
+    color: #123e39;
+}
+
+.home-page .home-container {
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    max-width: 720px;
+    margin: 75px auto auto;
+    padding: 95px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #f0faf6;
+    border: 2px solid #188477;
+    border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(23, 50, 79, 0.12);
+}
+
+.home-page .home-container::before{
+    content: "";
+    display: block;
+    width: 52px;
+    height: 23px;
+    margin-bottom: 20px;
+    border-radius: 999px;
+    background: linear-gradient(to right, #00665c 50%, #77d9bd 50%);
+    transform: rotate(-32deg);
+}
+
+
+.home-page  .home-container h1 {
+    margin: 0;
+   font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.home-page .subtitle {
+    color: #41566e;
+    margin: 8px 0 0;
+}
+
+.home-page #get-started-btn {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 350px;
+    margin-top: 28px;
+    padding: 16px 20px;
+    border-radius: 10px;
+    background-color: #00665c;
+    color: white;
+    font-size: 1.125rem;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+}
+
+.home-page #get-started-btn:hover {
+    background-color: #004f48;
+    border-color: #163b67;
+    cursor: pointer;
+}
+
+/* Warning at the bottom of Home */
+.home-page .disclaimer {
+    box-sizing:border-box;
+    width: calc(100% - 32px);
+    max-width: 720px;
+    margin: 16px auto;
+    padding: 14px 20px;
+    border: 1px solid #d88282;
+    border-radius: 8px;
+    background-color: #fff0f0;
+    color: #842020;
+    text-align: center;
+}
+
+.home-page .disclaimer h2 {
+    margin: 0 0 6px;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.home-page .disclaimer p {
+    margin: 0;
+    line-height: 1.5;
+}
