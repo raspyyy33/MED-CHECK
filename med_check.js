@@ -1,3 +1,69 @@
+function activateButtons() {
+  const searchForm = document.getElementById("drug-search-form");
+
+  searchForm.addEventListener("submit", function () {
+    const firstDrug = document.getElementById("drug1-input").value;
+    const secondDrug = document.getElementById("drug2-input").value;
+
+    // Save the drug names
+    sessionStorage.setItem("drug1", firstDrug);
+    sessionStorage.setItem("drug2", secondDrug);
+  });
+}
+
+async function displayResult() {
+  // Retrieve the drug names from sessionStorage
+  const firstDrug = sessionStorage.getItem("drug1");
+  const secondDrug = sessionStorage.getItem("drug2");
+
+  // Find the HTML elements
+  const firstDrugElement = document.getElementById("drug1-name");
+  const secondDrugElement = document.getElementById("drug2-name");
+  const outputDiv = document.getElementById("interaction-details");
+  const statusElement = document.getElementById("interaction-status");
+
+  // Display the drug names
+  firstDrugElement.textContent = `Drug 1: ${firstDrug}`;
+  secondDrugElement.textContent = `Drug 2: ${secondDrug}`;
+
+  // Retrieve the API results
+  const outputText = await StartChecking(firstDrug, secondDrug);
+
+  if (!outputText) {
+    statusElement.textContent = "Unable to retrieve medication information.";
+    return;
+  }
+
+  // Display Drug 1 evidence
+  outputText.evidence1.forEach(function (item) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = `[${item.section}] ${item.text}`;
+    outputDiv.appendChild(paragraph);
+  });
+
+  // Display Drug 2 evidence
+  outputText.evidence2.forEach(function (item) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = `[${item.section}] ${item.text}`;
+    outputDiv.appendChild(paragraph);
+  });
+
+  statusElement.textContent = "Medication label search completed.";
+}
+
+// Run when the results page loads
+document.addEventListener("DOMContentLoaded", function () {
+  // Check whether the search form exists
+  if (document.getElementById("drug-search-form")) {
+    activateButtons();
+  }
+
+  // Check whether the results page exists
+  if (document.getElementById("interaction-details")) {
+    displayResult();
+  }
+});
+
 // Retrieve a drug's official label from the openFDA API
 async function getDrugLabel(drugName) {
   try {
@@ -73,10 +139,7 @@ function extractPairEvidence(label, otherDrug) {
 }
 
 // TEST: Check Warfarin and Ibuprofen
-async function StartChecking() {
-  const drug1 = "warfarin";
-  const drug2 = "ibuprofen";
-
+async function StartChecking(drug1, drug2) {
   // Retrieve both drug labels
   const label1 = await getDrugLabel(drug1);
   const label2 = await getDrugLabel(drug2);
@@ -91,21 +154,10 @@ async function StartChecking() {
   const evidence1 = extractPairEvidence(label1, drug2);
   const evidence2 = extractPairEvidence(label2, drug1);
 
-  // Display the results
-  console.log("\n==================================");
-  console.log("          MED-CHECK REPORT");
-  console.log("==================================");
-
-  console.log(`\nDrugs: ${drug1} + ${drug2}`);
-
-  console.log("\nWARFARIN LABEL EVIDENCE:");
-  console.log(evidence1.length > 0 ? evidence1 : "No direct mentions found.");
-
-  console.log("\nIBUPROFEN LABEL EVIDENCE:");
-  console.log(evidence2.length > 0 ? evidence2 : "No direct mentions found.");
-
-  console.log("\n==================================");
+  return {
+    drug1: drug1,
+    drug2: drug2,
+    evidence1: evidence1,
+    evidence2: evidence2,
+  };
 }
-
-// Run the test
-test();

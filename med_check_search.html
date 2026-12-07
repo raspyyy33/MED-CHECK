@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MedCheck - Search Medications</title>
     <link rel="stylesheet" href="med_check.css">
+    <script src="med_check.js" defer></script>
   </head>
 
   <body class="search-page">
@@ -14,7 +15,7 @@
     </header>
 
     <main class = "container search-container">
-      <form id= "drug-search-form">
+      <form id="drug-search-form" action="med_check_results.html" method="GET">
         <div class = "input-group">
           <label for = "drug1-input"> Drug 1</label>
           <input type = "text" id= "drug1-input" name = "drug1" placeholder= "e.g, Ibuprofen" required>
@@ -42,6 +43,5 @@
       or pharmacist before making medication-related decisions.</p>
     </footer>
 
-    <script src="med_check.js"></script>
   </body>
 </html>
