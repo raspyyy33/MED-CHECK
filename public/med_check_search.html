@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lan = "en">
+  <head>
+    <meta charset "UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedCheck - Search Medications</title>
+    <link rel="stylesheet" href="med_check.css">
+    <script type="module" src="client.js"></script>
+  </head>
+
+  <body class="search-page">
+    <header>
+      <a href="index.html" class ="home"> Back to Home </a>
+      <h2> MED CHECK </h2>
+    </header>
+
+    <main class = "container search-container">
+      <form id="drug-search-form" action="med_check_results.html" method="GET">
+        <div class = "input-group">
+          <label for = "drug1-input"> Drug 1</label>
+          <input type = "text" id= "drug1-input" name = "drug1" placeholder= "e.g, Ibuprofen" required>
+        </div>
+
+        <div class= "input-group">
+          <label for= "drug2-input"> Drug 2 </label>
+          <input type= "text" id= "drug2-input" name="drug2" placeholder= "e.g., Aspirin" required>
+        </div>
+
+        <!-- JS populates these for validation errors, invalid drug names or loading status -->
+        <p id= "error-message" class= "error-text" aria-live="polite"></p>
+        <p id= "loading-message" class="loading-text" aria-live="polite"></p>
+
+        <div class="button-group">
+          <button type= "submit" id ="check-interaction-btn" class="btn primary-btn"> Check Interaction</button>
+          <button type = "reset" id="clear-search-btn" class- "btn clear-btn"> Clear</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="disclaimer">
+      <h2>Warning</h2>
+      <p> The student-developed tool is for informational purposes only and does not replace professional medical advice; always consult a qualified doctor
+      or pharmacist before making medication-related decisions.</p>
+    </footer>
+
+  </body>
+</html>

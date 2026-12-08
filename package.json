@@ -1,0 +1,17 @@
+{
+  "name": "med-check",
+  "version": "1.0.0",
+  "description": "Medication interaction checker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "vitest"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "vitest": "^4.0.0",
+    "jsdom": "^26.0.0"
+  }
+}
